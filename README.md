@@ -97,7 +97,4 @@ Compare suitable classification metrics and computing time, accounting for the m
 
 - Data engineering notebook with verification outputs
 - Modeling and tuning notebooks
-- Model comparison results
-- Reproducible tutorial
-- 4–5 page term paper
-- Final presentation
+
