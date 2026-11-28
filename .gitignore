@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project datasets and generated exports
+*.parquet
+/data/
+/exports/
+CIS5560_TLC_Raw*/
