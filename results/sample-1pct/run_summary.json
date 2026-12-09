@@ -1,0 +1,43 @@
+{
+  "spark_version": "3.5.6.odh.2.0.27e37e221d3",
+  "spark_master": "local[2]",
+  "python_version": "3.11.13",
+  "input_path": "/user/bbao3/rides",
+  "sample_fraction_requested": 0.01,
+  "seed": 5560,
+  "selection_start": "2026-08-01",
+  "test_start": "2026-09-01",
+  "features": [
+    "company",
+    "PULocationID",
+    "request_hour",
+    "request_day_of_week"
+  ],
+  "splits": {
+    "train": {
+      "split": "train",
+      "rows": 2284334,
+      "delays": 202647,
+      "bad_rows": 0,
+      "first_request_date": "2025-08-31",
+      "last_request_date": "2026-07-31"
+    },
+    "selection": {
+      "split": "selection",
+      "rows": 202196,
+      "delays": 20687,
+      "bad_rows": 0,
+      "first_request_date": "2026-08-01",
+      "last_request_date": "2026-08-31"
+    },
+    "test": {
+      "split": "test",
+      "rows": 207399,
+      "delays": 23930,
+      "bad_rows": 0,
+      "first_request_date": "2026-09-01",
+      "last_request_date": "2026-09-30"
+    }
+  },
+  "always_predict_no_delay_test_accuracy": 0.8846185372157049
+}

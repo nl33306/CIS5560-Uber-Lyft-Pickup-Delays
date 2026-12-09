@@ -1,0 +1,63 @@
+{
+  "model": "Logistic Regression",
+  "regParam": 0.001,
+  "sample_fraction": 1.0,
+  "weighting": "Grouped rides with identical features and labels within each split, weighted by ride count.",
+  "input_path": "/user/bbao3/rides",
+  "features": [
+    "company",
+    "PULocationID",
+    "request_hour",
+    "request_day_of_week"
+  ],
+  "spark_version": "3.5.6.odh.2.0.27e37e221d3",
+  "spark_master": "local[2]",
+  "python_version": "3.11.13",
+  "total_rides": 269395391,
+  "splits": {
+    "train": {
+      "split": "train",
+      "rides": 228403947,
+      "delayed_rides": 20333410,
+      "bad_rows": 0,
+      "feature_label_groups": 171762,
+      "first_request_date": "2025-08-31",
+      "last_request_date": "2026-07-31"
+    },
+    "selection": {
+      "split": "selection",
+      "rides": 20256541,
+      "delayed_rides": 2067656,
+      "bad_rows": 0,
+      "feature_label_groups": 163496,
+      "first_request_date": "2026-08-01",
+      "last_request_date": "2026-08-31"
+    },
+    "test": {
+      "split": "test",
+      "rides": 20734903,
+      "delayed_rides": 2399122,
+      "bad_rows": 0,
+      "feature_label_groups": 164460,
+      "first_request_date": "2026-09-01",
+      "last_request_date": "2026-09-30"
+    }
+  },
+  "scan_and_group_seconds": 155.81666303426027,
+  "fit_seconds": 21.923983397893608,
+  "alert_score_threshold": -2.0198026153343873,
+  "august_f1": 0.2744397568339292,
+  "september_metrics": {
+    "accuracy": 0.7497411490181555,
+    "precision": 0.21242553135346734,
+    "recall": 0.42951046257755965,
+    "f1": 0.2842619485353702,
+    "roc_auc": 0.6654134713704242,
+    "pr_auc": 0.21346028291338653,
+    "always_predict_no_delay_accuracy": 0.8842954799450955,
+    "true_positives": 1030448,
+    "false_positives": 3820419,
+    "true_negatives": 14515362,
+    "false_negatives": 1368674
+  }
+}
