@@ -7,16 +7,39 @@ from datetime import date
 from pathlib import Path
 from time import perf_counter
 
+from pyspark.ml import Pipeline
 from pyspark.ml.classification import LogisticRegression
+from pyspark.ml.evaluation import BinaryClassificationEvaluator
+from pyspark.ml.feature import OneHotEncoder, StringIndexer, VectorAssembler
 from pyspark.ml.functions import vector_to_array
 from pyspark.sql import SparkSession, Window, functions as F
 
-from models import FEATURES, auc, count_if, make_pipeline
-
-
+FEATURES = ["company", "PULocationID", "request_hour", "request_day_of_week"]
 AUGUST = date(2026, 8, 1)
 SEPTEMBER = date(2026, 9, 1)
 REGULARIZATION = 0.001
+
+
+# Shared helpers from the original sampled-model script, included here
+# so the full-data experiment can run independently of other project files.
+def count_if(condition):
+    return F.count(F.when(condition, 1))
+
+
+def make_pipeline(classifier):
+    indexed = [f"{name}_index" for name in FEATURES]
+    encoded = [f"{name}_encoded" for name in FEATURES]
+    # All four inputs are categories. Fit encoders separately inside each fold.
+    return Pipeline(stages=[
+        StringIndexer(inputCols=FEATURES, outputCols=indexed, handleInvalid="keep"),
+        OneHotEncoder(inputCols=indexed, outputCols=encoded),
+        VectorAssembler(inputCols=encoded, outputCol="features"),
+        classifier,
+    ])
+
+
+def auc(metric, column="score"):
+    return BinaryClassificationEvaluator(rawPredictionCol=column, metricName=metric)
 
 
 def group_rides(spark, path):
